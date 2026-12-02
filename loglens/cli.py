@@ -4,7 +4,7 @@ import sys
 from loglens import __version__
 from loglens.analyzer import filter_by_level, summarize
 from loglens.parser import LEVELS, read_log_file
-from loglens.reports import generate_report, write_file
+from loglens.reports import generate_report, save_errors_csv, write_file
 
 
 def build_parser():
@@ -24,6 +24,7 @@ def build_parser():
         "-t", "--threshold", type=int, default=3,
         help="repeats needed to flag a repeated failure (default: 3)",
     )
+    parser.add_argument("--csv", metavar="PATH", help="export errors to a CSV file")
     return parser
 
 
@@ -39,6 +40,9 @@ def main(argv=None):
         print(f"Report saved to {args.output}")
     else:
         print(report)
+    if args.csv:
+        save_errors_csv(entries, args.csv)
+        print(f"Errors exported to {args.csv}")
     return 0
 
 

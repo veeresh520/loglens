@@ -95,6 +95,7 @@ def summarize(entries, threshold=3, top=5):
         "total": len(entries),
         "levels": dict(count_by_level(entries)),
         "errors": count_errors(entries),
+        "unique_errors": unique_error_count(entries),
         "warnings": count_warnings(entries),
         "error_rate": error_rate(entries),
         "top_errors": top_messages(entries, top),
@@ -102,3 +103,8 @@ def summarize(entries, threshold=3, top=5):
         "busiest_hour": busiest_hour(entries),
         "bursts": [t.strftime(TIME_FORMAT) for t in find_error_bursts(entries)],
     }
+
+
+def unique_error_count(entries):
+    """Count how many different error messages exist (numbers ignored)."""
+    return len({normalize_message(e.message) for e in entries if e.is_error})

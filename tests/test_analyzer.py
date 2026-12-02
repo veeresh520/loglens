@@ -41,3 +41,18 @@ def test_find_repeated_failures(entries):
 def test_find_error_bursts(entries):
     bursts = analyzer.find_error_bursts(entries, window_minutes=5, threshold=5)
     assert bursts == [datetime(2026, 12, 1, 9, 10, 44)]
+
+
+def test_busiest_hour(entries):
+    assert analyzer.busiest_hour(entries) == "2026-12-01 09:00"
+
+
+def test_time_range(entries):
+    first, last = analyzer.time_range(entries)
+    assert first == datetime(2026, 12, 1, 9, 0, 1)
+    assert last == datetime(2026, 12, 1, 12, 30, 15)
+
+
+def test_error_rate(entries):
+    assert analyzer.error_rate(entries) == 47.37
+    assert analyzer.error_rate([]) == 0.0

@@ -35,3 +35,8 @@ def format_text_report(summary):
     lines.append(f"Busiest hour : {summary['busiest_hour'] or 'n/a'}")
     lines.append(f"Error bursts : {len(summary['bursts'])}")
     return "\n".join(lines)
+
+
+def to_json(summary):
+    """Return the summary as pretty JSON."""
+    return json.dumps(summary, indent=2)

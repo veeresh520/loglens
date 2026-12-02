@@ -11,3 +11,18 @@ def test_parse_valid_line():
 def test_parse_invalid_line_returns_none():
     assert parse_line("not a log line") is None
     assert parse_line("") is None
+
+
+def test_parse_lines_skips_invalid():
+    lines = [
+        "2026-12-01 09:00:01 INFO ok",
+        "garbage",
+        "2026-12-01 09:00:02 ERROR boom",
+    ]
+    assert [e.level for e in parse_lines(lines)] == ["INFO", "ERROR"]
+
+
+def test_is_valid_level():
+    assert is_valid_level("ERROR")
+    assert is_valid_level("warning")
+    assert not is_valid_level("LOUD")

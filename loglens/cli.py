@@ -2,7 +2,9 @@ import argparse
 import sys
 
 from loglens import __version__
+from loglens.analyzer import summarize
 from loglens.parser import read_log_file
+from loglens.reports import generate_report
 
 
 def build_parser():
@@ -15,7 +17,8 @@ def build_parser():
 def main(argv=None):
     args = build_parser().parse_args(argv)
     entries = list(read_log_file(args.logfile))
-    print(f"Parsed {len(entries)} entries")
+    summary = summarize(entries)
+    print(generate_report(summary, "text"))
     return 0
 
 

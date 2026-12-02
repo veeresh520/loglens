@@ -23,3 +23,22 @@ def test_markdown_report(entries):
     report = format_markdown_report(summarize(entries))
     assert report.startswith("# LogLens Report")
     assert "| ERROR | 8 |" in report
+
+
+def test_json_report(entries):
+    data = json.loads(to_json(summarize(entries)))
+    assert data["errors"] == 9
+    assert data["warnings"] == 4
+
+
+def test_csv_export(entries, tmp_path):
+    out = tmp_path / "errors.csv"
+    save_errors_csv(entries, str(out))
+    rows = out.read_text().strip().splitlines()
+    assert rows[0] == "timestamp,level,message"
+    assert len(rows) == 10
+
+
+def test_unknown_format_raises(entries):
+    with pytest.raises(ValueError):
+        generate_report(summarize(entries), "pdf")

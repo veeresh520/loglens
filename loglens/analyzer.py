@@ -23,3 +23,8 @@ def count_warnings(entries):
 def filter_by_level(entries, level):
     """Return only the entries with the given level."""
     return [entry for entry in entries if entry.level == level.upper()]
+
+
+def normalize_message(message):
+    """Replace numbers so similar messages group together."""
+    return re.sub(r"\d+", "<n>", message)

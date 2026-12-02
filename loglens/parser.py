@@ -32,3 +32,11 @@ def parse_line(line: str) -> Optional[LogEntry]:
         level=match.group("level"),
         message=match.group("message").strip(),
     )
+
+
+def parse_lines(lines: Iterable[str]) -> Iterator[LogEntry]:
+    """Yield a LogEntry for every valid line and skip the rest."""
+    for line in lines:
+        entry = parse_line(line)
+        if entry:
+            yield entry

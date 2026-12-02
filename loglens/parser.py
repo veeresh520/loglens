@@ -13,3 +13,10 @@ LOG_PATTERN = re.compile(
     r"(?P<level>DEBUG|INFO|WARNING|ERROR|CRITICAL)\s+"
     r"(?P<message>.*)$"
 )
+
+
+@dataclass
+class LogEntry:
+    timestamp: datetime
+    level: str
+    message: str

@@ -4,7 +4,7 @@ import sys
 from loglens import __version__
 from loglens.analyzer import summarize
 from loglens.parser import read_log_file
-from loglens.reports import generate_report
+from loglens.reports import generate_report, write_file
 
 
 def build_parser():
@@ -15,6 +15,7 @@ def build_parser():
         "-f", "--format", choices=["text", "json", "markdown"], default="text",
         help="report format (default: text)",
     )
+    parser.add_argument("-o", "--output", help="write the report to this file")
     return parser
 
 
@@ -22,7 +23,12 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     entries = list(read_log_file(args.logfile))
     summary = summarize(entries)
-    print(generate_report(summary, args.format))
+    report = generate_report(summary, args.format)
+    if args.output:
+        write_file(args.output, report)
+        print(f"Report saved to {args.output}")
+    else:
+        print(report)
     return 0
 
 

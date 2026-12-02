@@ -31,4 +31,7 @@ def format_text_report(summary):
             lines.append(f"  {count:>4}x  {message}")
     else:
         lines.append("  none")
+    lines.append("")
+    lines.append(f"Busiest hour : {summary['busiest_hour'] or 'n/a'}")
+    lines.append(f"Error bursts : {len(summary['bursts'])}")
     return "\n".join(lines)

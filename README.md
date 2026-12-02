@@ -62,3 +62,10 @@ Repeated failures:
 Busiest hour : 2026-12-01 09:00
 Error bursts : 1
 ```
+
+## Running tests
+
+```bash
+pip install -r requirements.txt
+python -m pytest
+```

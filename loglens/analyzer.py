@@ -56,3 +56,11 @@ def busiest_hour(entries):
     if not per_hour:
         return None
     return max(per_hour, key=per_hour.get)
+
+
+def time_range(entries):
+    """Return (first, last) timestamps, or None for an empty log."""
+    stamps = [entry.timestamp for entry in entries]
+    if not stamps:
+        return None
+    return min(stamps), max(stamps)

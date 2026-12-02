@@ -1,3 +1,5 @@
+"""Analysis helpers: count, group and detect problems in log entries."""
+
 import re
 from collections import Counter
 from datetime import timedelta

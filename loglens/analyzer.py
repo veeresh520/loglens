@@ -40,3 +40,11 @@ def find_repeated_failures(entries, threshold=3):
     """Return error messages that happen at least `threshold` times."""
     counter = Counter(normalize_message(e.message) for e in entries if e.is_error)
     return {msg: count for msg, count in counter.items() if count >= threshold}
+
+
+def errors_per_hour(entries):
+    """Return a dict like {"2026-12-01 09:00": 5} of errors per hour."""
+    hours = Counter(
+        e.timestamp.strftime("%Y-%m-%d %H:00") for e in entries if e.is_error
+    )
+    return dict(hours)

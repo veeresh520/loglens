@@ -13,3 +13,8 @@ def count_by_level(entries):
 def count_errors(entries):
     """Count ERROR and CRITICAL entries."""
     return sum(1 for entry in entries if entry.is_error)
+
+
+def count_warnings(entries):
+    """Count WARNING entries."""
+    return sum(1 for entry in entries if entry.is_warning)

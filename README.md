@@ -20,3 +20,13 @@ python -m loglens samples/app.log --csv errors.csv
 | `-l`, `--level` | only analyze one level, like `error` |
 | `-t`, `--threshold` | repeats needed to flag a repeated failure |
 | `--csv` | export all errors to a CSV file |
+
+## Log format
+
+LogLens reads lines like this and skips everything else:
+
+```
+2026-12-01 09:10:44 ERROR Database connection failed: timeout after 30s
+```
+
+Supported levels: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`.

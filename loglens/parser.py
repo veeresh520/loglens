@@ -21,6 +21,14 @@ class LogEntry:
     level: str
     message: str
 
+    @property
+    def is_error(self) -> bool:
+        return self.level in ("ERROR", "CRITICAL")
+
+    @property
+    def is_warning(self) -> bool:
+        return self.level == "WARNING"
+
 
 def parse_line(line: str) -> Optional[LogEntry]:
     """Turn one log line into a LogEntry, or None if it is not a log line."""

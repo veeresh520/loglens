@@ -1,3 +1,5 @@
+"""Report builders: text, JSON, Markdown and CSV output."""
+
 import csv
 import json
 

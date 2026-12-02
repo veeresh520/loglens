@@ -78,3 +78,11 @@ def find_error_bursts(entries, window_minutes=5, threshold=5):
         if end - start + 1 >= threshold:
             bursts.add(errors[start].timestamp)
     return sorted(bursts)
+
+
+def error_rate(entries):
+    """Return the percentage of entries that are errors."""
+    entries = list(entries)
+    if not entries:
+        return 0.0
+    return round(count_errors(entries) / len(entries) * 100, 2)

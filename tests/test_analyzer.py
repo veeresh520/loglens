@@ -19,3 +19,13 @@ def test_count_warnings(entries):
 
 def test_filter_by_level(entries):
     assert len(analyzer.filter_by_level(entries, "debug")) == 1
+
+
+def test_normalize_message():
+    msg = "Payment failed for order 5521"
+    assert analyzer.normalize_message(msg) == "Payment failed for order <n>"
+
+
+def test_top_messages(entries):
+    top = analyzer.top_messages(entries, n=1)
+    assert top == [("Database connection failed: timeout after <n>s", 5)]

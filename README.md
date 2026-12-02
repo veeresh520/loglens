@@ -30,3 +30,35 @@ LogLens reads lines like this and skips everything else:
 ```
 
 Supported levels: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`.
+
+## Example output
+
+```
+========================================
+LogLens Report
+========================================
+Total entries : 19
+Errors        : 9
+Unique errors : 3
+Warnings      : 4
+Error rate    : 47.37%
+
+Levels:
+  INFO      5
+  WARNING   4
+  ERROR     8
+  DEBUG     1
+  CRITICAL  1
+
+Top errors:
+     5x  Database connection failed: timeout after <n>s
+     3x  Payment failed for order <n>
+     1x  Out of memory, restarting worker
+
+Repeated failures:
+     5x  Database connection failed: timeout after <n>s
+     3x  Payment failed for order <n>
+
+Busiest hour : 2026-12-01 09:00
+Error bursts : 1
+```

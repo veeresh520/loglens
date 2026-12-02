@@ -18,3 +18,8 @@ def count_errors(entries):
 def count_warnings(entries):
     """Count WARNING entries."""
     return sum(1 for entry in entries if entry.is_warning)
+
+
+def filter_by_level(entries, level):
+    """Return only the entries with the given level."""
+    return [entry for entry in entries if entry.level == level.upper()]

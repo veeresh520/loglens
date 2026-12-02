@@ -1,3 +1,5 @@
+"""Command-line interface for LogLens."""
+
 import argparse
 import sys
 

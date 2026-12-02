@@ -16,4 +16,8 @@ def format_text_report(summary):
         f"Warnings      : {summary['warnings']}",
         f"Error rate    : {summary['error_rate']}%",
     ]
+    lines.append("")
+    lines.append("Levels:")
+    for level, count in summary["levels"].items():
+        lines.append(f"  {level:<9} {count}")
     return "\n".join(lines)

@@ -64,3 +64,17 @@ def time_range(entries):
     if not stamps:
         return None
     return min(stamps), max(stamps)
+
+
+def find_error_bursts(entries, window_minutes=5, threshold=5):
+    """Return start times where `threshold` or more errors hit inside one window."""
+    errors = sorted((e for e in entries if e.is_error), key=lambda e: e.timestamp)
+    window = timedelta(minutes=window_minutes)
+    bursts = set()
+    start = 0
+    for end in range(len(errors)):
+        while errors[end].timestamp - errors[start].timestamp > window:
+            start += 1
+        if end - start + 1 >= threshold:
+            bursts.add(errors[start].timestamp)
+    return sorted(bursts)

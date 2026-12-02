@@ -46,3 +46,15 @@ def write_file(path, content):
     """Write text to a file with a trailing newline."""
     with open(path, "w", encoding="utf-8") as f:
         f.write(content + "\n")
+
+
+def save_errors_csv(entries, path):
+    """Save every ERROR and CRITICAL entry to a CSV file."""
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["timestamp", "level", "message"])
+        for entry in entries:
+            if entry.is_error:
+                writer.writerow(
+                    [entry.timestamp.strftime(TIME_FORMAT), entry.level, entry.message]
+                )

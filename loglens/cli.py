@@ -2,8 +2,8 @@ import argparse
 import sys
 
 from loglens import __version__
-from loglens.analyzer import summarize
-from loglens.parser import read_log_file
+from loglens.analyzer import filter_by_level, summarize
+from loglens.parser import LEVELS, read_log_file
 from loglens.reports import generate_report, write_file
 
 
@@ -16,12 +16,18 @@ def build_parser():
         help="report format (default: text)",
     )
     parser.add_argument("-o", "--output", help="write the report to this file")
+    parser.add_argument(
+        "-l", "--level", type=str.upper, choices=LEVELS,
+        help="only analyze entries of this level",
+    )
     return parser
 
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
     entries = list(read_log_file(args.logfile))
+    if args.level:
+        entries = filter_by_level(entries, args.level)
     summary = summarize(entries)
     report = generate_report(summary, args.format)
     if args.output:

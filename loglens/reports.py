@@ -58,3 +58,23 @@ def save_errors_csv(entries, path):
                 writer.writerow(
                     [entry.timestamp.strftime(TIME_FORMAT), entry.level, entry.message]
                 )
+
+
+def format_markdown_report(summary):
+    """Build a Markdown report from an analyzer summary."""
+    lines = [
+        "# LogLens Report",
+        "",
+        f"- **Total entries:** {summary['total']}",
+        f"- **Errors:** {summary['errors']}",
+        f"- **Warnings:** {summary['warnings']}",
+        f"- **Error rate:** {summary['error_rate']}%",
+        "",
+        "## Levels",
+        "",
+        "| Level | Count |",
+        "|---|---|",
+    ]
+    for level, count in summary["levels"].items():
+        lines.append(f"| {level} | {count} |")
+    return "\n".join(lines)

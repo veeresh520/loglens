@@ -46,3 +46,8 @@ def read_log_file(path: str) -> Iterator[LogEntry]:
     """Read a log file from disk and yield its entries."""
     with open(path, encoding="utf-8") as f:
         yield from parse_lines(f)
+
+
+def is_valid_level(level: str) -> bool:
+    """Check if a string is a known log level."""
+    return level.upper() in LEVELS

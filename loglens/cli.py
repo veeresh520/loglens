@@ -30,7 +30,11 @@ def build_parser():
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
-    entries = list(read_log_file(args.logfile))
+    try:
+        entries = list(read_log_file(args.logfile))
+    except FileNotFoundError:
+        print(f"loglens: file not found: {args.logfile}", file=sys.stderr)
+        return 1
     if args.level:
         entries = filter_by_level(entries, args.level)
     summary = summarize(entries, threshold=args.threshold)

@@ -26,3 +26,13 @@ def test_is_valid_level():
     assert is_valid_level("ERROR")
     assert is_valid_level("warning")
     assert not is_valid_level("LOUD")
+
+
+def test_read_sample_file(entries):
+    assert len(entries) == 19
+
+
+def test_entry_flags(entries):
+    critical = [e for e in entries if e.level == "CRITICAL"][0]
+    assert critical.is_error
+    assert not critical.is_warning

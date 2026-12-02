@@ -24,4 +24,11 @@ def format_text_report(summary):
     lines.append("Top errors:")
     for message, count in summary["top_errors"]:
         lines.append(f"  {count:>4}x  {message}")
+    lines.append("")
+    lines.append("Repeated failures:")
+    if summary["repeated_failures"]:
+        for message, count in summary["repeated_failures"].items():
+            lines.append(f"  {count:>4}x  {message}")
+    else:
+        lines.append("  none")
     return "\n".join(lines)

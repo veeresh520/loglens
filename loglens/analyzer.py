@@ -86,3 +86,19 @@ def error_rate(entries):
     if not entries:
         return 0.0
     return round(count_errors(entries) / len(entries) * 100, 2)
+
+
+def summarize(entries, threshold=3, top=5):
+    """Build one summary dict that the reports are made from."""
+    entries = list(entries)
+    return {
+        "total": len(entries),
+        "levels": dict(count_by_level(entries)),
+        "errors": count_errors(entries),
+        "warnings": count_warnings(entries),
+        "error_rate": error_rate(entries),
+        "top_errors": top_messages(entries, top),
+        "repeated_failures": find_repeated_failures(entries, threshold),
+        "busiest_hour": busiest_hour(entries),
+        "bursts": [t.strftime(TIME_FORMAT) for t in find_error_bursts(entries)],
+    }

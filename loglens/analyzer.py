@@ -28,3 +28,9 @@ def filter_by_level(entries, level):
 def normalize_message(message):
     """Replace numbers so similar messages group together."""
     return re.sub(r"\d+", "<n>", message)
+
+
+def top_messages(entries, n=5):
+    """Return the n most common error messages as (message, count) pairs."""
+    counter = Counter(normalize_message(e.message) for e in entries if e.is_error)
+    return counter.most_common(n)

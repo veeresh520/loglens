@@ -1,12 +1,14 @@
 import argparse
 import sys
 
+from loglens import __version__
 from loglens.parser import read_log_file
 
 
 def build_parser():
     parser = argparse.ArgumentParser(prog="loglens", description="Smart log analyzer")
     parser.add_argument("logfile", help="path to the log file")
+    parser.add_argument("--version", action="version", version=f"loglens {__version__}")
     return parser
 
 

@@ -20,6 +20,10 @@ def build_parser():
         "-l", "--level", type=str.upper, choices=LEVELS,
         help="only analyze entries of this level",
     )
+    parser.add_argument(
+        "-t", "--threshold", type=int, default=3,
+        help="repeats needed to flag a repeated failure (default: 3)",
+    )
     return parser
 
 
@@ -28,7 +32,7 @@ def main(argv=None):
     entries = list(read_log_file(args.logfile))
     if args.level:
         entries = filter_by_level(entries, args.level)
-    summary = summarize(entries)
+    summary = summarize(entries, threshold=args.threshold)
     report = generate_report(summary, args.format)
     if args.output:
         write_file(args.output, report)

@@ -87,3 +87,14 @@ def format_markdown_report(summary):
     else:
         lines.append("None found.")
     return "\n".join(lines)
+
+
+def generate_report(summary, fmt="text"):
+    """Return the report as text, json or markdown."""
+    if fmt == "text":
+        return format_text_report(summary)
+    if fmt == "json":
+        return to_json(summary)
+    if fmt == "markdown":
+        return format_markdown_report(summary)
+    raise ValueError(f"unknown report format: {fmt}")

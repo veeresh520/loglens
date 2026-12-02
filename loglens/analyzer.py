@@ -48,3 +48,11 @@ def errors_per_hour(entries):
         e.timestamp.strftime("%Y-%m-%d %H:00") for e in entries if e.is_error
     )
     return dict(hours)
+
+
+def busiest_hour(entries):
+    """Return the hour with the most errors, or None if there are none."""
+    per_hour = errors_per_hour(entries)
+    if not per_hour:
+        return None
+    return max(per_hour, key=per_hour.get)

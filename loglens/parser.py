@@ -40,3 +40,9 @@ def parse_lines(lines: Iterable[str]) -> Iterator[LogEntry]:
         entry = parse_line(line)
         if entry:
             yield entry
+
+
+def read_log_file(path: str) -> Iterator[LogEntry]:
+    """Read a log file from disk and yield its entries."""
+    with open(path, encoding="utf-8") as f:
+        yield from parse_lines(f)

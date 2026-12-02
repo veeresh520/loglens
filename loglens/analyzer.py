@@ -34,3 +34,9 @@ def top_messages(entries, n=5):
     """Return the n most common error messages as (message, count) pairs."""
     counter = Counter(normalize_message(e.message) for e in entries if e.is_error)
     return counter.most_common(n)
+
+
+def find_repeated_failures(entries, threshold=3):
+    """Return error messages that happen at least `threshold` times."""
+    counter = Counter(normalize_message(e.message) for e in entries if e.is_error)
+    return {msg: count for msg, count in counter.items() if count >= threshold}

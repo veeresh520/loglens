@@ -77,4 +77,13 @@ def format_markdown_report(summary):
     ]
     for level, count in summary["levels"].items():
         lines.append(f"| {level} | {count} |")
+    lines += ["", "## Top errors", ""]
+    for message, count in summary["top_errors"]:
+        lines.append(f"- `{message}`: {count}x")
+    lines += ["", "## Repeated failures", ""]
+    if summary["repeated_failures"]:
+        for message, count in summary["repeated_failures"].items():
+            lines.append(f"- `{message}`: {count}x")
+    else:
+        lines.append("None found.")
     return "\n".join(lines)

@@ -1,0 +1,20 @@
+2026-12-01 09:00:01 INFO Server started on port 8000
+2026-12-01 09:00:05 INFO User login: id=101
+2026-12-01 09:03:12 WARNING Slow response: 1200ms
+2026-12-01 09:10:44 ERROR Database connection failed: timeout after 30s
+2026-12-01 09:10:49 ERROR Database connection failed: timeout after 31s
+2026-12-01 09:10:55 ERROR Database connection failed: timeout after 30s
+2026-12-01 09:11:02 ERROR Database connection failed: timeout after 29s
+2026-12-01 09:11:10 ERROR Database connection failed: timeout after 30s
+2026-12-01 09:15:00 INFO Retrying database connection
+2026-12-01 09:15:03 INFO Database connection restored
+2026-12-01 10:02:18 WARNING Disk usage at 85%
+2026-12-01 10:30:41 ERROR Payment failed for order 5521
+2026-12-01 10:45:09 WARNING Slow response: 2300ms
+2026-12-01 11:05:33 ERROR Payment failed for order 5530
+2026-12-01 11:20:00 DEBUG Cache cleared
+2026-12-01 11:42:27 ERROR Payment failed for order 5544
+2026-12-01 12:00:00 CRITICAL Out of memory, restarting worker
+2026-12-01 12:00:05 INFO Worker restarted
+this line is not a log line
+2026-12-01 12:30:15 WARNING Slow response: 900ms

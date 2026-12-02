@@ -20,3 +20,15 @@ class LogEntry:
     timestamp: datetime
     level: str
     message: str
+
+
+def parse_line(line: str) -> Optional[LogEntry]:
+    """Turn one log line into a LogEntry, or None if it is not a log line."""
+    match = LOG_PATTERN.match(line.strip())
+    if not match:
+        return None
+    return LogEntry(
+        timestamp=datetime.strptime(match.group("timestamp"), TIME_FORMAT),
+        level=match.group("level"),
+        message=match.group("message").strip(),
+    )

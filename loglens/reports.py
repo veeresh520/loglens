@@ -40,3 +40,9 @@ def format_text_report(summary):
 def to_json(summary):
     """Return the summary as pretty JSON."""
     return json.dumps(summary, indent=2)
+
+
+def write_file(path, content):
+    """Write text to a file with a trailing newline."""
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content + "\n")

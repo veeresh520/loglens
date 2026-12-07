@@ -1,8 +1,15 @@
+import io
 from datetime import datetime
 
 import pytest
 
-from loglens.parser import is_valid_level, parse_date_arg, parse_line, parse_lines
+from loglens.parser import (
+    is_valid_level,
+    parse_date_arg,
+    parse_line,
+    parse_lines,
+    read_stdin,
+)
 
 
 def test_parse_valid_line():
@@ -56,3 +63,9 @@ def test_parse_date_arg_invalid():
 def test_parse_date_arg_end_of_day():
     assert parse_date_arg("2026-12-01", end_of_day=True) == datetime(2026, 12, 1, 23, 59, 59)
     assert parse_date_arg("2026-12-01 08:00", end_of_day=True) == datetime(2026, 12, 1, 8, 0)
+
+
+def test_read_stdin(monkeypatch):
+    fake = io.StringIO("2026-12-01 09:00:01 INFO hi\nnoise\n2026-12-01 09:00:02 ERROR bad\n")
+    monkeypatch.setattr("sys.stdin", fake)
+    assert [e.level for e in read_stdin()] == ["INFO", "ERROR"]

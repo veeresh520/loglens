@@ -52,10 +52,13 @@ def parse_lines(lines: Iterable[str]) -> Iterator[LogEntry]:
             yield entry
 
 
-def read_log_file(path: str) -> Iterator[LogEntry]:
-    """Read a log file from disk and yield its entries."""
+def read_log_file(path: str, fmt: str = "text") -> Iterator[LogEntry]:
+    """Read a log file from disk and yield its entries.
+
+    fmt can be "text", "json" or "auto" (guess for every line).
+    """
     with open(path, encoding="utf-8") as f:
-        yield from parse_lines(f)
+        yield from PARSERS[fmt](f)
 
 
 def is_valid_level(level: str) -> bool:

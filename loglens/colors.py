@@ -9,3 +9,11 @@ LEVEL_COLORS = {
     "ERROR": "\033[31m",
     "CRITICAL": "\033[1;31m",
 }
+
+
+def colorize(text, level):
+    """Wrap text in the color for a log level."""
+    color = LEVEL_COLORS.get(level)
+    if not color:
+        return text
+    return f"{color}{text}{RESET}"

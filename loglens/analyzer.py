@@ -4,7 +4,7 @@ import re
 from collections import Counter
 from datetime import timedelta
 
-from loglens.parser import TIME_FORMAT
+from loglens.parser import TIME_FORMAT, level_rank
 
 
 def count_by_level(entries):
@@ -119,3 +119,9 @@ def filter_by_date_range(entries, since=None, until=None):
         if (since is None or e.timestamp >= since)
         and (until is None or e.timestamp <= until)
     ]
+
+
+def filter_min_level(entries, level):
+    """Keep entries at `level` or more severe."""
+    minimum = level_rank(level)
+    return [e for e in entries if level_rank(e.level) >= minimum]

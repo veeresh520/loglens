@@ -35,3 +35,8 @@ def test_cli_since_until(sample_path, capsys):
     args = [sample_path, "-f", "json", "--since", "2026-12-01 10:00", "--until", "2026-12-01 11:59"]
     assert main(args) == 0
     assert json.loads(capsys.readouterr().out)["total"] == 6
+
+
+def test_cli_until_includes_whole_day(sample_path, capsys):
+    assert main([sample_path, "-f", "json", "--until", "2026-12-01"]) == 0
+    assert json.loads(capsys.readouterr().out)["total"] == 19

@@ -40,3 +40,9 @@ def test_parse_json_line_valid():
 ])
 def test_parse_json_line_invalid(line):
     assert parser.parse_json_line(line) is None
+
+
+def test_detect_format():
+    assert parser.detect_format('{"a": 1}') == "json"
+    assert parser.detect_format("  {}") == "json"
+    assert parser.detect_format("2026-12-01 09:00:01 INFO hi") == "text"

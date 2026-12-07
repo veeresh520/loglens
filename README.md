@@ -26,6 +26,7 @@ cat samples/app.log | python -m loglens -
 | `-n`, `--top` | how many top errors to list (default 5) |
 | `--min-level` | this level and anything more severe, like `warning` |
 | `--color` | colored levels in the terminal |
+| `-i`, `--input-format` | `auto` (default), `text` or `json` log lines |
 
 ## Log format
 

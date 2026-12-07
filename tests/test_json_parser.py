@@ -9,3 +9,15 @@ def test_normalize_level_aliases():
     assert parser.normalize_level("warn") == "WARNING"
     assert parser.normalize_level("fatal") == "CRITICAL"
     assert parser.normalize_level("Error") == "ERROR"
+
+
+def test_parse_json_timestamp_formats():
+    expected = datetime(2026, 12, 2, 8, 10, 22)
+    assert parser.parse_json_timestamp("2026-12-02T08:10:22") == expected
+    assert parser.parse_json_timestamp("2026-12-02 08:10:22") == expected
+    assert parser.parse_json_timestamp("2026-12-02T08:10:22Z") == expected
+
+
+def test_parse_json_timestamp_invalid():
+    with pytest.raises(ValueError):
+        parser.parse_json_timestamp("soon")

@@ -75,3 +75,9 @@ def test_filter_by_date_range_open_ended(entries):
 def test_filter_min_level(entries):
     assert len(analyzer.filter_min_level(entries, "WARNING")) == 13
     assert len(analyzer.filter_min_level(entries, "critical")) == 1
+
+
+def test_format_time_range(entries):
+    span = analyzer.format_time_range(entries)
+    assert span == ("2026-12-01 09:00:01", "2026-12-01 12:30:15")
+    assert analyzer.format_time_range([]) == (None, None)

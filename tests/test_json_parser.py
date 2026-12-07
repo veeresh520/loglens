@@ -29,3 +29,14 @@ def test_parse_json_line_valid():
     assert entry.level == "ERROR"
     assert entry.message == "Upstream timeout"
     assert entry.timestamp == datetime(2026, 12, 2, 8, 10, 22)
+
+
+@pytest.mark.parametrize("line", [
+    "not json",
+    "[1, 2]",
+    '{"level": "info"}',
+    '{"timestamp": "2026-12-02T08:10:22", "level": "loud", "message": "x"}',
+    "",
+])
+def test_parse_json_line_invalid(line):
+    assert parser.parse_json_line(line) is None

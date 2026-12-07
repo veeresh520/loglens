@@ -9,6 +9,20 @@ from loglens.parser import LEVELS, parse_date_arg, read_log_file
 from loglens.reports import generate_report, save_errors_csv, write_file
 
 
+def date_arg(value):
+    try:
+        return parse_date_arg(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(str(error))
+
+
+def until_arg(value):
+    try:
+        return parse_date_arg(value, end_of_day=True)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(str(error))
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="loglens", description="Smart log analyzer")
     parser.add_argument("logfile", help="path to the log file")
@@ -28,11 +42,11 @@ def build_parser():
     )
     parser.add_argument("--csv", metavar="PATH", help="export errors to a CSV file")
     parser.add_argument(
-        "--since", type=parse_date_arg, metavar="DATE",
+        "--since", type=date_arg, metavar="DATE",
         help="only entries at or after this date (YYYY-MM-DD [HH:MM[:SS]])",
     )
     parser.add_argument(
-        "--until", type=lambda value: parse_date_arg(value, end_of_day=True), metavar="DATE",
+        "--until", type=until_arg, metavar="DATE",
         help="only entries at or before this date (a date alone means the whole day)",
     )
     return parser

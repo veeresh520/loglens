@@ -13,6 +13,7 @@ python -m loglens samples/app.log -l error --threshold 2
 python -m loglens samples/app.log --csv errors.csv
 python -m loglens samples/app.log --since 2026-12-01 --until "2026-12-01 10:59"
 cat samples/app.log | python -m loglens -
+python -m loglens samples/app.jsonl
 ```
 
 | Flag | What it does |

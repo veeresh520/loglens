@@ -17,6 +17,8 @@ def format_text_report(summary):
         f"Unique errors : {summary['unique_errors']}",
         f"Warnings      : {summary['warnings']}",
         f"Error rate    : {summary['error_rate']}%",
+        f"First entry   : {summary['first_seen'] or 'n/a'}",
+        f"Last entry    : {summary['last_seen'] or 'n/a'}",
     ]
     lines.append("")
     lines.append("Levels:")

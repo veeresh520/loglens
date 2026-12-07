@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Read JSON log lines, with WARN and FATAL aliases
+- Auto-detect text or JSON for each line
+- New --input-format option (auto, text, json)
+
 ## 1.1.0
 
 - Filter by date range with --since and --until

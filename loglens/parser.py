@@ -1,5 +1,6 @@
 """Log line parsing for LogLens."""
 import re
+import sys
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Iterable, Iterator, Optional
@@ -77,3 +78,8 @@ def parse_date_arg(value: str, end_of_day: bool = False) -> datetime:
     except ValueError:
         raise ValueError(f"invalid date: {value!r} (use YYYY-MM-DD or YYYY-MM-DD HH:MM:SS)")
     return day.replace(hour=23, minute=59, second=59) if end_of_day else day
+
+
+def read_stdin() -> Iterator[LogEntry]:
+    """Read log entries piped into the program."""
+    yield from parse_lines(sys.stdin)

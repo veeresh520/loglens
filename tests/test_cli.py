@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from loglens.cli import main
 
 
@@ -40,3 +42,10 @@ def test_cli_since_until(sample_path, capsys):
 def test_cli_until_includes_whole_day(sample_path, capsys):
     assert main([sample_path, "-f", "json", "--until", "2026-12-01"]) == 0
     assert json.loads(capsys.readouterr().out)["total"] == 19
+
+
+def test_cli_invalid_date(sample_path, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main([sample_path, "--since", "yesterday"])
+    assert exc.value.code == 2
+    assert "invalid date" in capsys.readouterr().err

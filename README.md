@@ -92,7 +92,8 @@ python -m pytest
 
 ## Roadmap
 
-- [ ] Support more log formats (JSON logs, syslog)
+- [x] JSON logs
+- [ ] Support syslog format
 - [x] Read logs from stdin
 - [x] Filter by date range
 - [x] Colored terminal output

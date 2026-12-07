@@ -38,6 +38,16 @@ LogLens reads lines like this and skips everything else:
 
 Supported levels: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`.
 
+## JSON logs
+
+One JSON object per line works too:
+
+```json
+{"timestamp": "2026-12-02T08:10:22", "level": "error", "message": "Upstream timeout after 30s"}
+```
+
+`WARN` is read as `WARNING` and `FATAL` as `CRITICAL`.
+
 ## Example output
 
 ```

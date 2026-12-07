@@ -4,8 +4,8 @@ import argparse
 import sys
 
 from loglens import __version__
-from loglens.analyzer import filter_by_level, summarize
-from loglens.parser import LEVELS, read_log_file
+from loglens.analyzer import filter_by_date_range, filter_by_level, summarize
+from loglens.parser import LEVELS, parse_date_arg, read_log_file
 from loglens.reports import generate_report, save_errors_csv, write_file
 
 
@@ -27,6 +27,10 @@ def build_parser():
         help="repeats needed to flag a repeated failure (default: 3)",
     )
     parser.add_argument("--csv", metavar="PATH", help="export errors to a CSV file")
+    parser.add_argument(
+        "--since", type=parse_date_arg, metavar="DATE",
+        help="only entries at or after this date (YYYY-MM-DD [HH:MM[:SS]])",
+    )
     return parser
 
 
@@ -39,6 +43,7 @@ def main(argv=None):
         return 1
     if args.level:
         entries = filter_by_level(entries, args.level)
+    entries = filter_by_date_range(entries, since=args.since)
     summary = summarize(entries, threshold=args.threshold)
     report = generate_report(summary, args.format)
     if args.output:

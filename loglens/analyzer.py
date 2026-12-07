@@ -125,3 +125,11 @@ def filter_min_level(entries, level):
     """Keep entries at `level` or more severe."""
     minimum = level_rank(level)
     return [e for e in entries if level_rank(e.level) >= minimum]
+
+
+def format_time_range(entries):
+    """Return (first, last) timestamps as text, or (None, None) when empty."""
+    span = time_range(entries)
+    if span is None:
+        return None, None
+    return span[0].strftime(TIME_FORMAT), span[1].strftime(TIME_FORMAT)

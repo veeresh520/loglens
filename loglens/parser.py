@@ -129,3 +129,10 @@ def parse_json_line(line: str) -> Optional[LogEntry]:
 def detect_format(line: str) -> str:
     """Guess if a line is a JSON log line or a plain text log line."""
     return "json" if line.lstrip().startswith("{") else "text"
+
+
+def parse_any_line(line: str) -> Optional[LogEntry]:
+    """Parse a line as JSON or text, whichever it looks like."""
+    if detect_format(line) == "json":
+        return parse_json_line(line)
+    return parse_line(line)

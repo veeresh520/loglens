@@ -62,6 +62,7 @@ def build_parser():
         "--min-level", type=str.upper, choices=LEVELS,
         help="analyze this level and anything more severe",
     )
+    parser.add_argument("--color", action="store_true", help="color the levels in the terminal")
     return parser
 
 
@@ -79,7 +80,7 @@ def main(argv=None):
         entries = filter_min_level(entries, args.min_level)
     entries = filter_by_date_range(entries, since=args.since, until=args.until)
     summary = summarize(entries, threshold=args.threshold, top=args.top)
-    report = generate_report(summary, args.format)
+    report = generate_report(summary, args.format, color=args.color and not args.output)
     if args.output:
         write_file(args.output, report)
         print(f"Report saved to {args.output}")

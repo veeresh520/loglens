@@ -152,3 +152,6 @@ def parse_json_lines(lines: Iterable[str]) -> Iterator[LogEntry]:
         entry = parse_json_line(line)
         if entry:
             yield entry
+
+
+PARSERS = {"text": parse_lines, "json": parse_json_lines, "auto": parse_any_lines}

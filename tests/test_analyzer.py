@@ -64,3 +64,9 @@ def test_filter_by_date_range(entries):
     result = analyzer.filter_by_date_range(entries, since=since, until=until)
     levels = [e.level for e in result]
     assert levels == ["WARNING", "ERROR", "WARNING", "ERROR", "DEBUG", "ERROR"]
+
+
+def test_filter_by_date_range_open_ended(entries):
+    assert analyzer.filter_by_date_range(entries) == entries
+    late = analyzer.filter_by_date_range(entries, since=datetime(2026, 12, 1, 12, 0, 0))
+    assert len(late) == 3

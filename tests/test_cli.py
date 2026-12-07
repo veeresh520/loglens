@@ -80,3 +80,10 @@ def test_cli_reads_json_logs(json_path, capsys):
     data = json.loads(capsys.readouterr().out)
     assert data["total"] == 7
     assert data["errors"] == 4
+
+
+def test_cli_input_format_option(json_path, capsys):
+    assert main([json_path, "-i", "json", "-f", "json"]) == 0
+    assert json.loads(capsys.readouterr().out)["total"] == 7
+    assert main([json_path, "-i", "text", "-f", "json"]) == 0
+    assert json.loads(capsys.readouterr().out)["total"] == 0

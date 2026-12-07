@@ -15,3 +15,11 @@ def entries():
 @pytest.fixture
 def sample_path():
     return str(SAMPLE)
+
+
+JSON_SAMPLE = SAMPLE.parent / "app.jsonl"
+
+
+@pytest.fixture
+def json_path():
+    return str(JSON_SAMPLE)

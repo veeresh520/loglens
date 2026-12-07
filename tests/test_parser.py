@@ -1,4 +1,8 @@
-from loglens.parser import is_valid_level, parse_line, parse_lines
+from datetime import datetime
+
+import pytest
+
+from loglens.parser import is_valid_level, parse_date_arg, parse_line, parse_lines
 
 
 def test_parse_valid_line():
@@ -36,3 +40,14 @@ def test_entry_flags(entries):
     critical = [e for e in entries if e.level == "CRITICAL"][0]
     assert critical.is_error
     assert not critical.is_warning
+
+
+def test_parse_date_arg_formats():
+    assert parse_date_arg("2026-12-01") == datetime(2026, 12, 1)
+    assert parse_date_arg("2026-12-01 10:30") == datetime(2026, 12, 1, 10, 30)
+    assert parse_date_arg("2026-12-01 10:30:15") == datetime(2026, 12, 1, 10, 30, 15)
+
+
+def test_parse_date_arg_invalid():
+    with pytest.raises(ValueError):
+        parse_date_arg("yesterday")

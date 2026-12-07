@@ -70,3 +70,7 @@ def test_read_json_file_auto(json_path):
 
 def test_json_file_read_as_text_is_empty(json_path):
     assert list(parser.read_log_file(json_path, fmt="text")) == []
+
+
+def test_text_file_auto(sample_path):
+    assert len(list(parser.read_log_file(sample_path, fmt="auto"))) == 19

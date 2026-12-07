@@ -1,0 +1,8 @@
+{"timestamp": "2026-12-02T08:00:01", "level": "info", "message": "Service started"}
+{"timestamp": "2026-12-02T08:05:10", "level": "WARN", "message": "Cache miss rate high: 42%"}
+{"timestamp": "2026-12-02T08:10:22", "level": "error", "message": "Upstream timeout after 30s"}
+{"timestamp": "2026-12-02T08:10:40", "level": "error", "message": "Upstream timeout after 31s"}
+{"timestamp": "2026-12-02T08:11:05", "level": "error", "message": "Upstream timeout after 29s"}
+{"timestamp": "2026-12-02T08:20:00", "level": "FATAL", "message": "Disk full"}
+not json at all
+{"timestamp": "2026-12-02T08:30:45", "level": "info", "message": "Recovered"}

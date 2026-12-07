@@ -124,3 +124,8 @@ def parse_json_line(line: str) -> Optional[LogEntry]:
         )
     except (ValueError, KeyError, TypeError):
         return None
+
+
+def detect_format(line: str) -> str:
+    """Guess if a line is a JSON log line or a plain text log line."""
+    return "json" if line.lstrip().startswith("{") else "text"

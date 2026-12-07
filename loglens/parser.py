@@ -59,3 +59,14 @@ def read_log_file(path: str) -> Iterator[LogEntry]:
 def is_valid_level(level: str) -> bool:
     """Check if a string is a known log level."""
     return level.upper() in LEVELS
+
+
+def parse_date_arg(value: str) -> datetime:
+    """Parse "YYYY-MM-DD" or "YYYY-MM-DD HH:MM[:SS]" into a datetime."""
+    text = value.strip()
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(text, fmt)
+        except ValueError:
+            pass
+    raise ValueError(f"invalid date: {value!r} (use YYYY-MM-DD or YYYY-MM-DD HH:MM:SS)")

@@ -61,12 +61,19 @@ def is_valid_level(level: str) -> bool:
     return level.upper() in LEVELS
 
 
-def parse_date_arg(value: str) -> datetime:
-    """Parse "YYYY-MM-DD" or "YYYY-MM-DD HH:MM[:SS]" into a datetime."""
+def parse_date_arg(value: str, end_of_day: bool = False) -> datetime:
+    """Parse "YYYY-MM-DD" or "YYYY-MM-DD HH:MM[:SS]" into a datetime.
+
+    With end_of_day=True, a date without a time means the end of that day.
+    """
     text = value.strip()
-    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
         try:
             return datetime.strptime(text, fmt)
         except ValueError:
             pass
-    raise ValueError(f"invalid date: {value!r} (use YYYY-MM-DD or YYYY-MM-DD HH:MM:SS)")
+    try:
+        day = datetime.strptime(text, "%Y-%m-%d")
+    except ValueError:
+        raise ValueError(f"invalid date: {value!r} (use YYYY-MM-DD or YYYY-MM-DD HH:MM:SS)")
+    return day.replace(hour=23, minute=59, second=59) if end_of_day else day

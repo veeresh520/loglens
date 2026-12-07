@@ -55,3 +55,18 @@ def test_parse_any_lines_mixed():
         "garbage",
     ]
     assert [e.level for e in parser.parse_any_lines(lines)] == ["INFO", "WARNING"]
+
+
+def test_read_json_file(json_path):
+    entries = list(parser.read_log_file(json_path, fmt="json"))
+    assert len(entries) == 7
+    assert [e.level for e in entries].count("ERROR") == 3
+    assert entries[-2].level == "CRITICAL"
+
+
+def test_read_json_file_auto(json_path):
+    assert len(list(parser.read_log_file(json_path, fmt="auto"))) == 7
+
+
+def test_json_file_read_as_text_is_empty(json_path):
+    assert list(parser.read_log_file(json_path, fmt="text")) == []

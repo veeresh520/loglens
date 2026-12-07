@@ -48,3 +48,10 @@ def test_reports_show_time_range(entries):
     summary = summarize(entries)
     assert "First entry   : 2026-12-01 09:00:01" in format_text_report(summary)
     assert "**Last entry:** 2026-12-01 12:30:15" in format_markdown_report(summary)
+
+
+def test_text_report_color(entries):
+    plain = format_text_report(summarize(entries))
+    colored = format_text_report(summarize(entries), color=True)
+    assert "\033[" not in plain
+    assert "\033[31m" in colored

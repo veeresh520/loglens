@@ -1,4 +1,5 @@
 """Log line parsing for LogLens."""
+import json
 import re
 import sys
 from dataclasses import dataclass
@@ -88,3 +89,12 @@ def read_stdin() -> Iterator[LogEntry]:
 def level_rank(level: str) -> int:
     """Return how severe a level is (DEBUG=0 up to CRITICAL=4)."""
     return LEVELS.index(level.upper())
+
+
+LEVEL_ALIASES = {"WARN": "WARNING", "ERR": "ERROR", "FATAL": "CRITICAL"}
+
+
+def normalize_level(level) -> str:
+    """Upper-case a level and map common aliases (WARN, FATAL...) to ours."""
+    text = str(level).strip().upper()
+    return LEVEL_ALIASES.get(text, text)

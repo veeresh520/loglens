@@ -5,7 +5,7 @@ import sys
 
 from loglens import __version__
 from loglens.analyzer import filter_by_date_range, filter_by_level, summarize
-from loglens.parser import LEVELS, parse_date_arg, read_log_file
+from loglens.parser import LEVELS, parse_date_arg, read_log_file, read_stdin
 from loglens.reports import generate_report, save_errors_csv, write_file
 
 
@@ -25,7 +25,7 @@ def until_arg(value):
 
 def build_parser():
     parser = argparse.ArgumentParser(prog="loglens", description="Smart log analyzer")
-    parser.add_argument("logfile", help="path to the log file")
+    parser.add_argument("logfile", help="path to the log file, or - to read from stdin")
     parser.add_argument("--version", action="version", version=f"loglens {__version__}")
     parser.add_argument(
         "-f", "--format", choices=["text", "json", "markdown"], default="text",
@@ -55,7 +55,8 @@ def build_parser():
 def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
-        entries = list(read_log_file(args.logfile))
+        source = read_stdin() if args.logfile == "-" else read_log_file(args.logfile)
+        entries = list(source)
     except FileNotFoundError:
         print(f"loglens: file not found: {args.logfile}", file=sys.stderr)
         return 1

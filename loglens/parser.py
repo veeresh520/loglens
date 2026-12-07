@@ -144,3 +144,11 @@ def parse_any_lines(lines: Iterable[str]) -> Iterator[LogEntry]:
         entry = parse_any_line(line)
         if entry:
             yield entry
+
+
+def parse_json_lines(lines: Iterable[str]) -> Iterator[LogEntry]:
+    """Yield an entry for every valid JSON log line."""
+    for line in lines:
+        entry = parse_json_line(line)
+        if entry:
+            yield entry

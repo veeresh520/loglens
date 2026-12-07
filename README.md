@@ -22,6 +22,10 @@ cat samples/app.log | python -m loglens -
 | `-l`, `--level` | only analyze one level, like `error` |
 | `-t`, `--threshold` | repeats needed to flag a repeated failure |
 | `--csv` | export all errors to a CSV file |
+| `--since`, `--until` | only entries inside a date range |
+| `-n`, `--top` | how many top errors to list (default 5) |
+| `--min-level` | this level and anything more severe, like `warning` |
+| `--color` | colored levels in the terminal |
 
 ## Log format
 

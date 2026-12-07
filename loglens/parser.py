@@ -106,3 +106,21 @@ def parse_json_timestamp(value) -> datetime:
     if text.endswith("Z"):
         text = text[:-1]
     return datetime.fromisoformat(text)
+
+
+def parse_json_line(line: str) -> Optional[LogEntry]:
+    """Turn one JSON log line into a LogEntry, or None if it is not valid."""
+    try:
+        data = json.loads(line)
+        if not isinstance(data, dict):
+            return None
+        level = normalize_level(data["level"])
+        if level not in LEVELS:
+            return None
+        return LogEntry(
+            timestamp=parse_json_timestamp(data["timestamp"]),
+            level=level,
+            message=str(data["message"]).strip(),
+        )
+    except (ValueError, KeyError, TypeError):
+        return None

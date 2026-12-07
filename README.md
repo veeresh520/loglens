@@ -48,6 +48,8 @@ Errors        : 9
 Unique errors : 3
 Warnings      : 4
 Error rate    : 47.37%
+First entry   : 2026-12-01 09:00:01
+Last entry    : 2026-12-01 12:30:15
 
 Levels:
   INFO      5

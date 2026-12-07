@@ -49,6 +49,10 @@ def build_parser():
         "--until", type=until_arg, metavar="DATE",
         help="only entries at or before this date (a date alone means the whole day)",
     )
+    parser.add_argument(
+        "-n", "--top", type=int, default=5,
+        help="how many top errors to list (default: 5)",
+    )
     return parser
 
 
@@ -63,7 +67,7 @@ def main(argv=None):
     if args.level:
         entries = filter_by_level(entries, args.level)
     entries = filter_by_date_range(entries, since=args.since, until=args.until)
-    summary = summarize(entries, threshold=args.threshold)
+    summary = summarize(entries, threshold=args.threshold, top=args.top)
     report = generate_report(summary, args.format)
     if args.output:
         write_file(args.output, report)

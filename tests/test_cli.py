@@ -87,3 +87,10 @@ def test_cli_input_format_option(json_path, capsys):
     assert json.loads(capsys.readouterr().out)["total"] == 7
     assert main([json_path, "-i", "text", "-f", "json"]) == 0
     assert json.loads(capsys.readouterr().out)["total"] == 0
+
+
+def test_cli_stdin_json(monkeypatch, capsys):
+    line = '{"timestamp": "2026-12-02T08:00:01", "level": "error", "message": "boom"}\n'
+    monkeypatch.setattr("sys.stdin", io.StringIO(line))
+    assert main(["-", "-i", "json", "-f", "json"]) == 0
+    assert json.loads(capsys.readouterr().out)["errors"] == 1

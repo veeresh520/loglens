@@ -5,6 +5,7 @@ import pytest
 
 from loglens.parser import (
     is_valid_level,
+    level_rank,
     parse_date_arg,
     parse_line,
     parse_lines,
@@ -69,3 +70,8 @@ def test_read_stdin(monkeypatch):
     fake = io.StringIO("2026-12-01 09:00:01 INFO hi\nnoise\n2026-12-01 09:00:02 ERROR bad\n")
     monkeypatch.setattr("sys.stdin", fake)
     assert [e.level for e in read_stdin()] == ["INFO", "ERROR"]
+
+
+def test_level_rank_order():
+    assert level_rank("DEBUG") < level_rank("INFO") < level_rank("ERROR")
+    assert level_rank("critical") == 4

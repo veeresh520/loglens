@@ -99,10 +99,10 @@ def format_markdown_report(summary):
     return "\n".join(lines)
 
 
-def generate_report(summary, fmt="text"):
+def generate_report(summary, fmt="text", color=False):
     """Return the report as text, json or markdown."""
     if fmt == "text":
-        return format_text_report(summary)
+        return format_text_report(summary, color=color)
     if fmt == "json":
         return to_json(summary)
     if fmt == "markdown":

@@ -73,6 +73,8 @@ def format_markdown_report(summary):
         f"- **Errors:** {summary['errors']}",
         f"- **Warnings:** {summary['warnings']}",
         f"- **Error rate:** {summary['error_rate']}%",
+        f"- **First entry:** {summary['first_seen'] or 'n/a'}",
+        f"- **Last entry:** {summary['last_seen'] or 'n/a'}",
         "",
         "## Levels",
         "",

@@ -42,3 +42,9 @@ def test_csv_export(entries, tmp_path):
 def test_unknown_format_raises(entries):
     with pytest.raises(ValueError):
         generate_report(summarize(entries), "pdf")
+
+
+def test_reports_show_time_range(entries):
+    summary = summarize(entries)
+    assert "First entry   : 2026-12-01 09:00:01" in format_text_report(summary)
+    assert "**Last entry:** 2026-12-01 12:30:15" in format_markdown_report(summary)

@@ -83,3 +83,8 @@ def parse_date_arg(value: str, end_of_day: bool = False) -> datetime:
 def read_stdin() -> Iterator[LogEntry]:
     """Read log entries piped into the program."""
     yield from parse_lines(sys.stdin)
+
+
+def level_rank(level: str) -> int:
+    """Return how severe a level is (DEBUG=0 up to CRITICAL=4)."""
+    return LEVELS.index(level.upper())

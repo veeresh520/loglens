@@ -31,6 +31,10 @@ def build_parser():
         "--since", type=parse_date_arg, metavar="DATE",
         help="only entries at or after this date (YYYY-MM-DD [HH:MM[:SS]])",
     )
+    parser.add_argument(
+        "--until", type=lambda value: parse_date_arg(value, end_of_day=True), metavar="DATE",
+        help="only entries at or before this date (a date alone means the whole day)",
+    )
     return parser
 
 
@@ -43,7 +47,7 @@ def main(argv=None):
         return 1
     if args.level:
         entries = filter_by_level(entries, args.level)
-    entries = filter_by_date_range(entries, since=args.since)
+    entries = filter_by_date_range(entries, since=args.since, until=args.until)
     summary = summarize(entries, threshold=args.threshold)
     report = generate_report(summary, args.format)
     if args.output:

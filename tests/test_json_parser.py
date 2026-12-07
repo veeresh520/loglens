@@ -21,3 +21,11 @@ def test_parse_json_timestamp_formats():
 def test_parse_json_timestamp_invalid():
     with pytest.raises(ValueError):
         parser.parse_json_timestamp("soon")
+
+
+def test_parse_json_line_valid():
+    line = '{"timestamp": "2026-12-02T08:10:22", "level": "error", "message": "Upstream timeout"}'
+    entry = parser.parse_json_line(line)
+    assert entry.level == "ERROR"
+    assert entry.message == "Upstream timeout"
+    assert entry.timestamp == datetime(2026, 12, 2, 8, 10, 22)

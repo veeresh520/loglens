@@ -3,10 +3,11 @@
 import csv
 import json
 
+from loglens.colors import colorize
 from loglens.parser import TIME_FORMAT
 
 
-def format_text_report(summary):
+def format_text_report(summary, color=False):
     """Build a plain-text report from an analyzer summary."""
     lines = [
         "=" * 40,
@@ -23,7 +24,10 @@ def format_text_report(summary):
     lines.append("")
     lines.append("Levels:")
     for level, count in summary["levels"].items():
-        lines.append(f"  {level:<9} {count}")
+        label = f"{level:<9}"
+        if color:
+            label = colorize(label, level)
+        lines.append(f"  {label} {count}")
     lines.append("")
     lines.append("Top errors:")
     for message, count in summary["top_errors"]:

@@ -51,3 +51,8 @@ def test_parse_date_arg_formats():
 def test_parse_date_arg_invalid():
     with pytest.raises(ValueError):
         parse_date_arg("yesterday")
+
+
+def test_parse_date_arg_end_of_day():
+    assert parse_date_arg("2026-12-01", end_of_day=True) == datetime(2026, 12, 1, 23, 59, 59)
+    assert parse_date_arg("2026-12-01 08:00", end_of_day=True) == datetime(2026, 12, 1, 8, 0)

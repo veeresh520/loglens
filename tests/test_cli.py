@@ -29,3 +29,9 @@ def test_cli_level_filter(sample_path, capsys):
     assert main([sample_path, "-l", "warning", "-f", "json"]) == 0
     data = json.loads(capsys.readouterr().out)
     assert data["total"] == 4
+
+
+def test_cli_since_until(sample_path, capsys):
+    args = [sample_path, "-f", "json", "--since", "2026-12-01 10:00", "--until", "2026-12-01 11:59"]
+    assert main(args) == 0
+    assert json.loads(capsys.readouterr().out)["total"] == 6

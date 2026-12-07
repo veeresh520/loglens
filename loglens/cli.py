@@ -4,7 +4,12 @@ import argparse
 import sys
 
 from loglens import __version__
-from loglens.analyzer import filter_by_date_range, filter_by_level, summarize
+from loglens.analyzer import (
+    filter_by_date_range,
+    filter_by_level,
+    filter_min_level,
+    summarize,
+)
 from loglens.parser import LEVELS, parse_date_arg, read_log_file, read_stdin
 from loglens.reports import generate_report, save_errors_csv, write_file
 
@@ -53,6 +58,10 @@ def build_parser():
         "-n", "--top", type=int, default=5,
         help="how many top errors to list (default: 5)",
     )
+    parser.add_argument(
+        "--min-level", type=str.upper, choices=LEVELS,
+        help="analyze this level and anything more severe",
+    )
     return parser
 
 
@@ -66,6 +75,8 @@ def main(argv=None):
         return 1
     if args.level:
         entries = filter_by_level(entries, args.level)
+    if args.min_level:
+        entries = filter_min_level(entries, args.min_level)
     entries = filter_by_date_range(entries, since=args.since, until=args.until)
     summary = summarize(entries, threshold=args.threshold, top=args.top)
     report = generate_report(summary, args.format)

@@ -110,3 +110,12 @@ def summarize(entries, threshold=3, top=5):
 def unique_error_count(entries):
     """Count how many different error messages exist (numbers ignored)."""
     return len({normalize_message(e.message) for e in entries if e.is_error})
+
+
+def filter_by_date_range(entries, since=None, until=None):
+    """Keep entries between `since` and `until` (either one can be None)."""
+    return [
+        e for e in entries
+        if (since is None or e.timestamp >= since)
+        and (until is None or e.timestamp <= until)
+    ]

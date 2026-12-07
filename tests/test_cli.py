@@ -68,3 +68,8 @@ def test_cli_top_limits_errors(sample_path, capsys):
 def test_cli_min_level(sample_path, capsys):
     assert main([sample_path, "-f", "json", "--min-level", "error"]) == 0
     assert json.loads(capsys.readouterr().out)["total"] == 9
+
+
+def test_cli_color_flag(sample_path, capsys):
+    assert main([sample_path, "--color"]) == 0
+    assert "\033[31m" in capsys.readouterr().out

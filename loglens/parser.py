@@ -98,3 +98,11 @@ def normalize_level(level) -> str:
     """Upper-case a level and map common aliases (WARN, FATAL...) to ours."""
     text = str(level).strip().upper()
     return LEVEL_ALIASES.get(text, text)
+
+
+def parse_json_timestamp(value) -> datetime:
+    """Read a timestamp like 2026-12-02T08:10:22 (a trailing Z is ignored)."""
+    text = str(value).strip()
+    if text.endswith("Z"):
+        text = text[:-1]
+    return datetime.fromisoformat(text)

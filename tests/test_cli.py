@@ -1,3 +1,4 @@
+import io
 import json
 
 import pytest
@@ -49,3 +50,10 @@ def test_cli_invalid_date(sample_path, capsys):
         main([sample_path, "--since", "yesterday"])
     assert exc.value.code == 2
     assert "invalid date" in capsys.readouterr().err
+
+
+def test_cli_reads_stdin(monkeypatch, capsys):
+    data = "2026-12-01 09:00:01 INFO hi\n2026-12-01 09:00:02 ERROR bad\n"
+    monkeypatch.setattr("sys.stdin", io.StringIO(data))
+    assert main(["-", "-f", "json"]) == 0
+    assert json.loads(capsys.readouterr().out)["total"] == 2

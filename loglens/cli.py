@@ -63,13 +63,20 @@ def build_parser():
         help="analyze this level and anything more severe",
     )
     parser.add_argument("--color", action="store_true", help="color the levels in the terminal")
+    parser.add_argument(
+        "-i", "--input-format", choices=["auto", "text", "json"], default="auto",
+        help="log line format (default: auto)",
+    )
     return parser
 
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
-        source = read_stdin() if args.logfile == "-" else read_log_file(args.logfile)
+        if args.logfile == "-":
+            source = read_stdin(args.input_format)
+        else:
+            source = read_log_file(args.logfile, args.input_format)
         entries = list(source)
     except FileNotFoundError:
         print(f"loglens: file not found: {args.logfile}", file=sys.stderr)

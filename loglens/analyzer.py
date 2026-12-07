@@ -93,8 +93,11 @@ def error_rate(entries):
 def summarize(entries, threshold=3, top=5):
     """Build one summary dict that the reports are made from."""
     entries = list(entries)
+    first_seen, last_seen = format_time_range(entries)
     return {
         "total": len(entries),
+        "first_seen": first_seen,
+        "last_seen": last_seen,
         "levels": dict(count_by_level(entries)),
         "errors": count_errors(entries),
         "unique_errors": unique_error_count(entries),

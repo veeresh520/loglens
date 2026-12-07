@@ -63,3 +63,8 @@ def test_cli_top_limits_errors(sample_path, capsys):
     assert main([sample_path, "-f", "json", "--top", "1"]) == 0
     data = json.loads(capsys.readouterr().out)
     assert len(data["top_errors"]) == 1
+
+
+def test_cli_min_level(sample_path, capsys):
+    assert main([sample_path, "-f", "json", "--min-level", "error"]) == 0
+    assert json.loads(capsys.readouterr().out)["total"] == 9

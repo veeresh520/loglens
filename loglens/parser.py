@@ -136,3 +136,11 @@ def parse_any_line(line: str) -> Optional[LogEntry]:
     if detect_format(line) == "json":
         return parse_json_line(line)
     return parse_line(line)
+
+
+def parse_any_lines(lines: Iterable[str]) -> Iterator[LogEntry]:
+    """Yield entries from lines that mix JSON and text formats."""
+    for line in lines:
+        entry = parse_any_line(line)
+        if entry:
+            yield entry

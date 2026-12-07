@@ -46,3 +46,12 @@ def test_detect_format():
     assert parser.detect_format('{"a": 1}') == "json"
     assert parser.detect_format("  {}") == "json"
     assert parser.detect_format("2026-12-01 09:00:01 INFO hi") == "text"
+
+
+def test_parse_any_lines_mixed():
+    lines = [
+        "2026-12-02 08:00:00 INFO text line",
+        '{"timestamp": "2026-12-02T08:00:01", "level": "warn", "message": "json line"}',
+        "garbage",
+    ]
+    assert [e.level for e in parser.parse_any_lines(lines)] == ["INFO", "WARNING"]

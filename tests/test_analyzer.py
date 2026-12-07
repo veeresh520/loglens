@@ -70,3 +70,8 @@ def test_filter_by_date_range_open_ended(entries):
     assert analyzer.filter_by_date_range(entries) == entries
     late = analyzer.filter_by_date_range(entries, since=datetime(2026, 12, 1, 12, 0, 0))
     assert len(late) == 3
+
+
+def test_filter_min_level(entries):
+    assert len(analyzer.filter_min_level(entries, "WARNING")) == 13
+    assert len(analyzer.filter_min_level(entries, "critical")) == 1

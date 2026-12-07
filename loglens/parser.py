@@ -84,9 +84,9 @@ def parse_date_arg(value: str, end_of_day: bool = False) -> datetime:
     return day.replace(hour=23, minute=59, second=59) if end_of_day else day
 
 
-def read_stdin() -> Iterator[LogEntry]:
+def read_stdin(fmt: str = "text") -> Iterator[LogEntry]:
     """Read log entries piped into the program."""
-    yield from parse_lines(sys.stdin)
+    yield from PARSERS[fmt](sys.stdin)
 
 
 def level_rank(level: str) -> int:

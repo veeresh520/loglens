@@ -56,3 +56,11 @@ def test_time_range(entries):
 def test_error_rate(entries):
     assert analyzer.error_rate(entries) == 47.37
     assert analyzer.error_rate([]) == 0.0
+
+
+def test_filter_by_date_range(entries):
+    since = datetime(2026, 12, 1, 10, 0, 0)
+    until = datetime(2026, 12, 1, 11, 59, 59)
+    result = analyzer.filter_by_date_range(entries, since=since, until=until)
+    levels = [e.level for e in result]
+    assert levels == ["WARNING", "ERROR", "WARNING", "ERROR", "DEBUG", "ERROR"]
